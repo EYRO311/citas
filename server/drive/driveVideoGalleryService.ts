@@ -25,7 +25,8 @@ export async function getDriveVideos(): Promise<DriveVideoItem[]> {
   url.searchParams.set('orderBy', 'createdTime desc');
   url.searchParams.set('key', apiKey);
 
-  const res = await fetch(url, { next: { revalidate: 300 } });
+  // Sin caché: un error pasajero (red, cuota, etc.) no debe quedar servido por minutos.
+  const res = await fetch(url, { cache: 'no-store' });
   if (!res.ok) {
     throw new Error(`Drive API respondió ${res.status}: ${await res.text()}`);
   }

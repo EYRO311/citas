@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
 import { getDriveVideos } from '@/server/drive/driveVideoGalleryService';
 
-export const revalidate = 300;
+// Dinámico siempre: si se cachea una respuesta de error, queda sirviéndose
+// hasta por minutos aunque el problema ya se haya resuelto.
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
