@@ -1,19 +1,54 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { LetterContent, LetterMode } from '@/types/letter';
+import type { LetterContent, LetterHistoryItem, LetterMode } from '@/types/letter';
 import { DEFAULT_LETTER, DEFAULT_MEDAL, DEFAULT_POEM } from '@/modules/hero/data/letterRepository';
 import { loadLetter, persistLetter, resetLetterEverywhere } from '@/modules/hero/data/letterService';
+import { fetchLetterHistory } from '@/modules/hero/data/letterApiClient';
 import { Icon } from '@/shared/icons/Icon';
+
+const HISTORY_MODE_ICON: Record<NonNullable<LetterContent['mode']>, string> = {
+  letter: '💌',
+  poem: '📜',
+  medal: '🏅',
+};
+
+function formatHistoryDate(iso: string): string {
+  try {
+    return new Date(iso).toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' });
+  } catch {
+    return iso;
+  }
+}
 
 export default function LetterEditorForm({ onShowToast }: { onShowToast: (message: string) => void }) {
   const [form, setForm] = useState<LetterContent>(DEFAULT_LETTER);
   const [saving, setSaving] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
+  const [history, setHistory] = useState<LetterHistoryItem[] | null>(null);
+  const [loadingHistory, setLoadingHistory] = useState(false);
 
   useEffect(() => {
     loadLetter().then((result) => setForm(result.letter));
   }, []);
+
+  async function handleToggleHistory() {
+    const next = !showHistory;
+    setShowHistory(next);
+    if (next) {
+      setLoadingHistory(true);
+      const items = await fetchLetterHistory();
+      setHistory(items);
+      setLoadingHistory(false);
+    }
+  }
+
+  function handleRestoreHistoryItem(item: LetterHistoryItem) {
+    setForm(item.letter);
+    setShowHistory(false);
+    onShowToast(`Versión del ${formatHistoryDate(item.createdAt)} cargada en el formulario. Revisa y guarda para aplicarla 📬`);
+  }
 
   function set<K extends keyof LetterContent>(key: K, value: LetterContent[K]) {
     setForm((f) => ({ ...f, [key]: value }));
@@ -89,7 +124,49 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
                 : 'Cambia el texto epistolar que Adi leerá al abrir el sobre'}
             </p>
           </div>
+
+          <button
+            type="button"
+            className={`letter-history-box ${showHistory ? 'is-open' : ''}`}
+            onClick={handleToggleHistory}
+            aria-expanded={showHistory}
+            title="Ver cartas guardadas anteriormente"
+          >
+            <span className="box-body">
+              <span className="box-lid" />
+              <span className="box-face" />
+              <span className="box-pop" aria-hidden="true">💌</span>
+            </span>
+            <span className="box-label">Cartas guardadas</span>
+          </button>
         </div>
+
+        {showHistory && (
+          <div className="letter-history-panel">
+            {loadingHistory ? (
+              <p className="letter-history-empty">Abriendo la cajita...</p>
+            ) : !history || history.length === 0 ? (
+              <p className="letter-history-empty">Todavía no hay versiones guardadas. Cada vez que guardes se archiva una copia aquí.</p>
+            ) : (
+              <ul className="letter-history-list">
+                {history.map((item) => (
+                  <li key={item.name} className="letter-history-item">
+                    <span className="letter-history-icon" aria-hidden="true">
+                      {HISTORY_MODE_ICON[item.letter.mode || 'letter']}
+                    </span>
+                    <div className="letter-history-info">
+                      <span className="letter-history-date">{formatHistoryDate(item.createdAt)}</span>
+                      <span className="letter-history-title">{item.letter.greeting}</span>
+                    </div>
+                    <button type="button" className="btn-ghost-sm" onClick={() => handleRestoreHistoryItem(item)}>
+                      Restaurar
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="admin-event-form">
           {/* Selector de Modo: Carta vs Poema vs Reconocimiento */}

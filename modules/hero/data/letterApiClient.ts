@@ -1,4 +1,4 @@
-import type { LetterContent } from '@/types/letter';
+import type { LetterContent, LetterHistoryItem } from '@/types/letter';
 
 export interface LetterGetResponse {
   connected: boolean;
@@ -27,6 +27,17 @@ export async function saveCloudLetter(letter: LetterContent): Promise<boolean> {
     return res.ok;
   } catch {
     return false;
+  }
+}
+
+export async function fetchLetterHistory(): Promise<LetterHistoryItem[]> {
+  try {
+    const res = await fetch('/api/letter/history');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = (await res.json()) as { history: LetterHistoryItem[] };
+    return data.history || [];
+  } catch {
+    return [];
   }
 }
 
