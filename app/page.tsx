@@ -102,6 +102,20 @@ export default function Home() {
         </section>
 
         <section className="glass-panel" style={{ textAlign: 'center', maxWidth: 800, margin: '0 auto' }}>
+          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: '#b45309', marginBottom: 10 }}>
+            ¿Necesitas un momento de calma? <Icon name="heart" className="ui-icon-rose" />
+          </h3>
+          <p style={{ color: '#475569', fontSize: '1rem', lineHeight: 1.7, marginBottom: 16 }}>
+            Dejé un rincón con frases, música y fotos para cuando necesites respirar.
+          </p>
+          <a href="/tu-tranquila" className="btn-primary" style={{ maxWidth: 280, margin: '0 auto', display: 'inline-flex' }}>
+            <span>
+              <Icon name="sparkle" className="ui-icon-white" /> Ir a Tu Tranquila
+            </span>
+          </a>
+        </section>
+
+        <section className="glass-panel" style={{ textAlign: 'center', maxWidth: 800, margin: '0 auto' }}>
           <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: '#b45309', marginBottom: 12 }}>
             Gracias por estar en mi vida, Adi <Icon name="heart" className="ui-icon-rose" />
           </h3>

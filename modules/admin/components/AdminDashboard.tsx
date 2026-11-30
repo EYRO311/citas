@@ -12,9 +12,10 @@ import DriveSettingsPanel from './DriveSettingsPanel';
 import MemoriesOrderPanel from './MemoriesOrderPanel';
 import LetterEditorForm from './LetterEditorForm';
 import IdeasAdminPanel from './IdeasAdminPanel';
+import TranquilaAdminPanel from './TranquilaAdminPanel';
 import ChangePinModal, { ChangePinModalHandle } from './ChangePinModal';
 
-type Tab = 'events' | 'letter' | 'gallery' | 'ideas' | 'drive';
+type Tab = 'events' | 'letter' | 'gallery' | 'ideas' | 'tranquila' | 'drive';
 
 export default function AdminDashboard() {
   const [authenticated, setAuthenticated] = useState(false);
@@ -105,6 +106,11 @@ export default function AdminDashboard() {
                 <Icon name="sparkle" className="ui-icon-blue" /> Lista de Planes
               </span>
             </button>
+            <button type="button" className={`admin-nav-btn ${tab === 'tranquila' ? 'active' : ''}`} onClick={() => setTab('tranquila')}>
+              <span>
+                <Icon name="heart" className="ui-icon-blue" /> Tu Tranquila
+              </span>
+            </button>
             <button type="button" className={`admin-nav-btn ${tab === 'drive' ? 'active' : ''}`} onClick={() => setTab('drive')}>
               <span>
                 <Icon name="cloud" className="ui-icon-blue" /> Conectar Google Drive
@@ -151,6 +157,12 @@ export default function AdminDashboard() {
           {tab === 'ideas' && (
             <div className="admin-tab-section">
               <IdeasAdminPanel onShowToast={showToast} />
+            </div>
+          )}
+
+          {tab === 'tranquila' && (
+            <div className="admin-tab-section">
+              <TranquilaAdminPanel onShowToast={showToast} />
             </div>
           )}
 
