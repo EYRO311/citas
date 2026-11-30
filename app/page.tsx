@@ -87,7 +87,7 @@ export default function Home() {
           <Gallery />
         </section>
 
-        <section id="drive-videos-section" aria-label="Videos de nuestra carpeta de Google Drive">
+        <section id="drive-media-section" aria-label="Videos de nuestra carpeta de Google Drive">
           <header className="events-section-header">
             <h2 className="section-title">Nuestros Videos 🎬</h2>
             <p className="section-subtitle">
