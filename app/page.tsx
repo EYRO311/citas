@@ -15,6 +15,7 @@ import { sounds } from '@/shared/sounds';
 import { Icon } from '@/shared/icons/Icon';
 import BookModeSwitch from '@/modules/book/components/BookModeSwitch';
 import Book from '@/modules/book/components/Book';
+import AdventSwitch from '@/modules/advent/components/AdventSwitch';
 
 const BOOK_MODE_KEY = 'propuesta_book_mode';
 
@@ -60,6 +61,7 @@ export default function Home() {
 
       {bookMode && <div className="book-desk" aria-hidden="true"></div>}
       <BookModeSwitch checked={bookMode} onChange={handleBookModeChange} />
+      <AdventSwitch />
 
       {bookMode ? (
         <Book events={events} refreshEvents={refresh} />

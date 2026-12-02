@@ -3989,3 +3989,199 @@ dialog::backdrop {
 .tranquila-photo-card .idea-card-image {
   position: relative;
 }
+
+/* ==========================================================================
+   Calendario de Adviento: botón de acceso + grilla de 24 días + modal
+   ========================================================================== */
+.advent-switch {
+  position: fixed;
+  top: 8px;
+  right: 50px;
+  z-index: 3000;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--color-blue-deep, #0c2340);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px -4px rgba(12, 35, 64, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.2s, transform 0.2s;
+  text-decoration: none;
+}
+
+.advent-switch:hover {
+  background: #fff;
+  transform: scale(1.05);
+}
+
+.advent-switch:focus-visible {
+  outline: 2px solid #f2b134;
+  outline-offset: 2px;
+}
+
+.advent-theme {
+  position: relative;
+}
+
+/* Cielo nocturno navideño: azul profundo a verde pino, con brillos cálidos */
+.advent-background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: linear-gradient(180deg, #050b1a 0%, #0b1f33 35%, #102e2a 70%, #0a1f1c 100%);
+}
+
+.advent-sky-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(197, 160, 89, 0.22), transparent 42%),
+    radial-gradient(circle at 82% 8%, rgba(225, 29, 72, 0.14), transparent 38%),
+    radial-gradient(circle at 50% 105%, rgba(16, 185, 129, 0.16), transparent 55%);
+}
+
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.advent-page-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 2.6rem);
+  font-weight: 700;
+  color: #FDE68A;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.6), 0 0 18px rgba(253, 230, 138, 0.35);
+  margin-bottom: 8px;
+  overflow-wrap: break-word;
+}
+
+.advent-page-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.95rem, 2.8vw, 1.25rem);
+  color: #F1F5F9;
+  max-width: 620px;
+  margin: 0 auto;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  overflow-wrap: break-word;
+}
+
+.advent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 10px;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.advent-day {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(197, 160, 89, 0.45);
+  background: rgba(16, 36, 48, 0.55);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  font-family: var(--font-display);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.advent-day.is-locked {
+  cursor: not-allowed;
+  opacity: 0.55;
+  background: rgba(15, 23, 42, 0.45);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.advent-day.is-unlocked:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  background: rgba(16, 36, 48, 0.8);
+}
+
+.advent-day.has-content {
+  border-color: #E11D48;
+  background: rgba(30, 20, 20, 0.7);
+}
+
+.advent-day.is-today {
+  border-color: #f2b134;
+  box-shadow: 0 0 0 3px rgba(242, 177, 52, 0.4), 0 0 16px rgba(242, 177, 52, 0.35);
+}
+
+.advent-day-number {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #FDE68A;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.advent-day-icon {
+  display: flex;
+}
+
+.advent-modal-card {
+  max-width: 480px;
+  text-align: center;
+}
+
+.advent-modal-image {
+  width: 100%;
+  max-height: 360px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin: 10px 0 16px;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.advent-modal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.advent-modal-message {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--color-slate-light);
+}
+
+.advent-modal-spotify {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+.advent-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.advent-admin-card .form-textarea {
+  min-height: 70px;
+}
