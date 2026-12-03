@@ -18,10 +18,10 @@ import { Icon } from '@/shared/icons/Icon';
 const DAYS = Array.from({ length: 24 }, (_, i) => i + 1);
 const OPENED_STORAGE_KEY = `advent_opened_days_${ADVENT_YEAR}`;
 
-const DOOR_VARIANTS = ['variant-midnight', 'variant-velvet', 'variant-pine', 'variant-champagne'] as const;
+const DOOR_VARIANTS = ['variant-crimson', 'variant-pine', 'variant-scarlet', 'variant-holly'] as const;
 
-type MotifKind = 'star' | 'heart' | 'snowflake' | 'moon';
-const DOOR_MOTIFS: MotifKind[] = ['star', 'heart', 'snowflake', 'moon'];
+type MotifKind = 'star' | 'heart' | 'snowflake' | 'holly';
+const DOOR_MOTIFS: MotifKind[] = ['star', 'holly', 'heart', 'snowflake'];
 
 function DoorMotif({ kind }: { kind: MotifKind }) {
   if (kind === 'heart') {
@@ -47,10 +47,16 @@ function DoorMotif({ kind }: { kind: MotifKind }) {
       </svg>
     );
   }
-  if (kind === 'moon') {
+  if (kind === 'holly') {
     return (
       <svg className="advent-door-motif" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M19.5 14.2A7.5 7.5 0 0 1 9.8 4.5a7.5 7.5 0 1 0 9.7 9.7z" />
+        <path
+          fill="#4ade80"
+          d="M12 13C9 9.5 4.5 9.5 2.5 12c2.2 1.2 3.2 3.5 3 5.5 2.5-.5 4.8-1.5 6.5-4.5zm0 0c3-3.5 7.5-3.5 9.5-1-2.2 1.2-3.2 3.5-3 5.5-2.5-.5-4.8-1.5-6.5-4.5z"
+        />
+        <circle cx="12" cy="12" r="2.1" fill="#f43f5e" />
+        <circle cx="9.8" cy="14" r="1.7" fill="#e11d48" />
+        <circle cx="14.2" cy="14" r="1.7" fill="#e11d48" />
       </svg>
     );
   }
@@ -58,6 +64,215 @@ function DoorMotif({ kind }: { kind: MotifKind }) {
     <svg className="advent-door-motif" viewBox="0 0 24 24" aria-hidden="true">
       <path fill="currentColor" d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" />
     </svg>
+  );
+}
+
+/** Árbol navideño asomándose en un costado + esferas colgantes en cada tarjetita del calendario */
+function DoorChristmasDecor({ day, isGreenCard }: { day: number; isGreenCard: boolean }) {
+  const ornamentMain = isGreenCard ? '#ef4444' : '#22c55e';
+  const ornamentDeep = isGreenCard ? '#991b1b' : '#14532d';
+  const uid = `d${day}`;
+
+  return (
+    <div className="advent-door-xmas-decor" aria-hidden="true">
+      {/* Árbol de Navidad asomándose desde el costado izquierdo */}
+      <svg className="advent-door-side-tree" viewBox="0 0 64 110" preserveAspectRatio="xMinYMax meet">
+        <polygon points="8,14 34,44 0,44" fill="#15803d" opacity="0.72" />
+        <polygon points="8,30 42,66 0,66" fill="#166534" opacity="0.82" />
+        <polygon points="8,50 50,92 0,92" fill="#14532d" opacity="0.9" />
+        <polygon points="8,72 56,110 0,110" fill="#0f3f24" opacity="0.95" />
+        {/* Estrellita en la punta */}
+        <path d="M8 6l1.7 4.2 4.3.4-3.3 2.8 1 4.2L8 15.3 4.3 17.6l1-4.2L2 10.6l4.3-.4z" fill="#fde68a" />
+        {/* Lucecitas y mini esferas sobre el pino */}
+        <circle cx="17" cy="40" r="2.3" fill="#f43f5e" />
+        <circle cx="24" cy="60" r="2.5" fill="#fde68a" />
+        <circle cx="12" cy="74" r="2.4" fill="#ef4444" />
+        <circle cx="31" cy="84" r="2.6" fill="#fbbf24" />
+        <circle cx="18" cy="96" r="2.5" fill="#f87171" />
+        <circle cx="38" cy="100" r="2" fill="#fef08a" />
+      </svg>
+
+      {/* Dos esferas navideñas colgando en la esquina superior derecha */}
+      <svg className="advent-door-ornaments" viewBox="0 0 46 56">
+        <defs>
+          <radialGradient id={`${uid}-b1`} cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stopColor="#fff1f2" />
+            <stop offset="35%" stopColor={ornamentMain} />
+            <stop offset="100%" stopColor={ornamentDeep} />
+          </radialGradient>
+          <radialGradient id={`${uid}-b2`} cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stopColor="#fffbeb" />
+            <stop offset="40%" stopColor="#f59e0b" />
+            <stop offset="100%" stopColor="#92400e" />
+          </radialGradient>
+        </defs>
+        {/* Hilos dorados */}
+        <line x1="16" y1="0" x2="16" y2="20" stroke="#fde68a" strokeWidth="1" opacity="0.7" />
+        <line x1="34" y1="0" x2="34" y2="33" stroke="#fde68a" strokeWidth="1" opacity="0.7" />
+        {/* Esfera 1 */}
+        <rect x="13.5" y="18" width="5" height="3" rx="0.8" fill="#f5d07b" />
+        <circle cx="16" cy="28" r="7.5" fill={`url(#${uid}-b1)`} />
+        <ellipse cx="13.5" cy="25.5" rx="2.1" ry="1.3" transform="rotate(-28 13.5 25.5)" fill="#ffffff" opacity="0.55" />
+        {/* Esfera 2 */}
+        <rect x="31.5" y="31" width="5" height="3" rx="0.8" fill="#f5d07b" />
+        <circle cx="34" cy="40.5" r="6.8" fill={`url(#${uid}-b2)`} />
+        <ellipse cx="31.8" cy="38.2" rx="1.8" ry="1.1" transform="rotate(-28 31.8 38.2)" fill="#ffffff" opacity="0.6" />
+      </svg>
+    </div>
+  );
+}
+
+/** Ilustración navideña de la carta abierta: árbol en el costado izquierdo + esferas colgantes arriba a la derecha + muérdago */
+function LetterChristmasScene() {
+  return (
+    <div className="advent-letter-scene" aria-hidden="true">
+      {/* Árbol navideño ilustrado asomándose por el costado izquierdo */}
+      <svg className="advent-letter-side-tree" viewBox="0 0 130 270" preserveAspectRatio="xMinYMax meet">
+        <defs>
+          <linearGradient id="letterPineDark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#166534" />
+            <stop offset="100%" stopColor="#0f3d23" />
+          </linearGradient>
+          <linearGradient id="letterPineMid" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#15803d" />
+            <stop offset="100%" stopColor="#14532d" />
+          </linearGradient>
+          <radialGradient id="letterBaubleRed" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stopColor="#fecdd3" />
+            <stop offset="38%" stopColor="#dc2626" />
+            <stop offset="100%" stopColor="#7f1d1d" />
+          </radialGradient>
+          <radialGradient id="letterBaubleGold" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stopColor="#fffbeb" />
+            <stop offset="40%" stopColor="#f59e0b" />
+            <stop offset="100%" stopColor="#92400e" />
+          </radialGradient>
+        </defs>
+
+        {/* Tronco suave */}
+        <rect x="0" y="246" width="24" height="24" rx="3" fill="#78350f" opacity="0.82" />
+
+        {/* Ramas escalonadas del pino asomándose desde el borde izquierdo */}
+        <path d="M 14 34 L 62 86 Q 32 94, 0 88 Z" fill="url(#letterPineMid)" />
+        <path d="M 14 68 L 80 132 Q 42 142, 0 134 Z" fill="url(#letterPineDark)" />
+        <path d="M 12 110 L 98 184 Q 48 196, 0 186 Z" fill="url(#letterPineMid)" />
+        <path d="M 10 158 L 116 244 Q 56 258, 0 248 Z" fill="url(#letterPineDark)" />
+
+        {/* Destellos suaves de nieve/escarcha en las puntas */}
+        <path d="M 48 74 Q 56 80, 62 86" stroke="#fff7ed" strokeWidth="2" strokeLinecap="round" opacity="0.45" />
+        <path d="M 64 118 Q 72 125, 80 132" stroke="#fff7ed" strokeWidth="2" strokeLinecap="round" opacity="0.42" />
+        <path d="M 80 168 Q 90 176, 98 184" stroke="#fff7ed" strokeWidth="2.2" strokeLinecap="round" opacity="0.4" />
+        <path d="M 96 226 Q 106 235, 116 244" stroke="#fff7ed" strokeWidth="2.4" strokeLinecap="round" opacity="0.38" />
+
+        {/* Guirnalda dorada recorriendo el árbol */}
+        <path d="M 2 76 Q 28 84, 52 74" fill="none" stroke="#f5d07b" strokeWidth="1.6" strokeDasharray="3 3" opacity="0.85" />
+        <path d="M 2 120 Q 38 134, 70 118" fill="none" stroke="#f5d07b" strokeWidth="1.8" strokeDasharray="3 3" opacity="0.85" />
+        <path d="M 2 170 Q 48 186, 88 168" fill="none" stroke="#f5d07b" strokeWidth="1.8" strokeDasharray="3 3" opacity="0.85" />
+        <path d="M 2 224 Q 56 244, 102 222" fill="none" stroke="#f5d07b" strokeWidth="2" strokeDasharray="3 3" opacity="0.85" />
+
+        {/* Estrella dorada en la cima */}
+        <path
+          d="M14 12 L17.6 21.2 L27.4 22 L19.8 28.4 L22.2 38 L14 32.8 L5.8 38 L8.2 28.4 L0.6 22 L10.4 21.2 Z"
+          fill="#fbbf24"
+          stroke="#fef3c7"
+          strokeWidth="0.9"
+        />
+
+        {/* Esferas rojas y doradas dentro del pino */}
+        <circle cx="28" cy="70" r="6" fill="url(#letterBaubleRed)" />
+        <circle cx="44" cy="116" r="6.5" fill="url(#letterBaubleGold)" />
+        <circle cx="18" cy="126" r="5.5" fill="url(#letterBaubleRed)" />
+        <circle cx="62" cy="166" r="7" fill="url(#letterBaubleRed)" />
+        <circle cx="28" cy="176" r="6" fill="url(#letterBaubleGold)" />
+        <circle cx="76" cy="222" r="7.5" fill="url(#letterBaubleGold)" />
+        <circle cx="42" cy="232" r="6.8" fill="url(#letterBaubleRed)" />
+        <circle cx="14" cy="216" r="5.8" fill="url(#letterBaubleRed)" />
+
+        {/* Lucecitas cálidas del árbol */}
+        <circle className="letter-tree-light l1" cx="38" cy="84" r="2.6" fill="#fef08a" />
+        <circle className="letter-tree-light l2" cx="22" cy="100" r="2.4" fill="#fde68a" />
+        <circle className="letter-tree-light l3" cx="56" cy="134" r="2.8" fill="#fef08a" />
+        <circle className="letter-tree-light l1" cx="38" cy="156" r="2.5" fill="#fffbeb" />
+        <circle className="letter-tree-light l2" cx="78" cy="186" r="2.8" fill="#fde68a" />
+        <circle className="letter-tree-light l3" cx="56" cy="212" r="2.6" fill="#fef08a" />
+        <circle className="letter-tree-light l1" cx="92" cy="238" r="2.8" fill="#fffbeb" />
+      </svg>
+
+      {/* Esferas navideñas colgando desde la parte superior derecha */}
+      <svg className="advent-letter-hanging-baubles" viewBox="0 0 116 118">
+        <defs>
+          <radialGradient id="hangRed" cx="34%" cy="28%" r="70%">
+            <stop offset="0%" stopColor="#ffe4e6" />
+            <stop offset="35%" stopColor="#dc2626" />
+            <stop offset="100%" stopColor="#7f1d1d" />
+          </radialGradient>
+          <radialGradient id="hangGreen" cx="34%" cy="28%" r="70%">
+            <stop offset="0%" stopColor="#dcfce7" />
+            <stop offset="38%" stopColor="#16a34a" />
+            <stop offset="100%" stopColor="#14532d" />
+          </radialGradient>
+          <radialGradient id="hangGold" cx="34%" cy="28%" r="70%">
+            <stop offset="0%" stopColor="#fffbeb" />
+            <stop offset="40%" stopColor="#f59e0b" />
+            <stop offset="100%" stopColor="#92400e" />
+          </radialGradient>
+        </defs>
+
+        {/* Ramita de pino superior */}
+        <path d="M 10 4 Q 58 20, 114 6" fill="none" stroke="#166534" strokeWidth="4" strokeLinecap="round" />
+        <path d="M 20 8 L 12 18 M 34 11 L 28 22 M 52 13 L 46 25 M 72 13 L 78 24 M 92 10 L 100 20" stroke="#15803d" strokeWidth="2.2" strokeLinecap="round" />
+
+        {/* Esfera roja (izquierda del racimo) */}
+        <g className="advent-bauble-sway sway-a">
+          <line x1="28" y1="10" x2="28" y2="48" stroke="#c5a059" strokeWidth="1.2" />
+          <rect x="24" y="46" width="8" height="4.5" rx="1.2" fill="#d4af37" />
+          <circle cx="28" cy="64" r="14.5" fill="url(#hangRed)" />
+          <path d="M 15 64 Q 28 70, 41 64" fill="none" stroke="#fde68a" strokeWidth="1.2" opacity="0.8" />
+          <ellipse cx="23" cy="59" rx="3.8" ry="2.2" transform="rotate(-30 23 59)" fill="#ffffff" opacity="0.55" />
+        </g>
+
+        {/* Esfera verde pino (centro, más larga) */}
+        <g className="advent-bauble-sway sway-b">
+          <line x1="62" y1="12" x2="62" y2="70" stroke="#c5a059" strokeWidth="1.2" />
+          <rect x="57.5" y="68" width="9" height="5" rx="1.2" fill="#d4af37" />
+          <circle cx="62" cy="88" r="16" fill="url(#hangGreen)" />
+          <path d="M 62 78 L 64 84 L 70 86 L 64 88 L 62 94 L 60 88 L 54 86 L 60 84 Z" fill="#fde68a" opacity="0.9" />
+          <ellipse cx="56.5" cy="82" rx="4.2" ry="2.4" transform="rotate(-30 56.5 82)" fill="#ffffff" opacity="0.5" />
+        </g>
+
+        {/* Esfera dorada (derecha, corta) */}
+        <g className="advent-bauble-sway sway-c">
+          <line x1="94" y1="9" x2="94" y2="34" stroke="#c5a059" strokeWidth="1.2" />
+          <rect x="90.5" y="32" width="7" height="4" rx="1" fill="#b45309" />
+          <circle cx="94" cy="46.5" r="11.5" fill="url(#hangGold)" />
+          <ellipse cx="90" cy="42.5" rx="3" ry="1.8" transform="rotate(-30 90 42.5)" fill="#ffffff" opacity="0.6" />
+        </g>
+      </svg>
+
+      {/* Ramita de muérdago con bayas rojas en la esquina inferior derecha */}
+      <svg className="advent-letter-holly-corner" viewBox="0 0 84 70">
+        <path
+          d="M 76 62 C 56 58, 42 46, 36 28 C 52 30, 66 42, 76 62 Z"
+          fill="#15803d"
+          opacity="0.88"
+        />
+        <path
+          d="M 76 62 C 68 44, 70 24, 80 10 C 64 18, 56 36, 76 62 Z"
+          fill="#166534"
+          opacity="0.92"
+        />
+        <path
+          d="M 76 62 C 52 66, 30 62, 16 52 C 32 48, 54 50, 76 62 Z"
+          fill="#14532d"
+          opacity="0.86"
+        />
+        <circle cx="64" cy="52" r="5" fill="#dc2626" />
+        <circle cx="72" cy="44" r="4.5" fill="#b91c1c" />
+        <circle cx="56" cy="58" r="4.2" fill="#ef4444" />
+        <circle cx="62.5" cy="50.5" r="1.4" fill="#ffe4e6" opacity="0.7" />
+        <circle cx="70.6" cy="42.6" r="1.2" fill="#ffe4e6" opacity="0.7" />
+      </svg>
+    </div>
   );
 }
 
@@ -375,6 +590,8 @@ export default function AdventCalendar() {
                 </div>
               )}
 
+              <DoorChristmasDecor day={day} isGreenCard={!isEve && (variant === 'variant-pine' || variant === 'variant-holly')} />
+
               {unlocked && !isOpened && <span className="advent-door-ribbon" aria-hidden="true" />}
 
               <div className="advent-door-top">
@@ -446,6 +663,8 @@ export default function AdventCalendar() {
         }}
       >
         <div className="advent-letter-card">
+          <LetterChristmasScene />
+
           <button
             type="button"
             className="advent-letter-close"
@@ -456,89 +675,91 @@ export default function AdventCalendar() {
             &times;
           </button>
 
-          <header className="advent-letter-header">
-            <span className={`advent-letter-badge ${modalDay === 24 ? 'is-eve-badge' : ''}`}>
-              <Icon name={modalDay === 24 ? 'sparkle' : 'heart'} className="ui-icon-rose" />
-              <span>{modalDay === 24 ? 'Nochebuena · Para Adi' : `Para Adi · Sobre ${modalDay ?? ''} de 24`}</span>
-            </span>
+          <div className="advent-letter-content">
+            <header className="advent-letter-header">
+              <span className={`advent-letter-badge ${modalDay === 24 ? 'is-eve-badge' : ''}`}>
+                <Icon name={modalDay === 24 ? 'sparkle' : 'heart'} className="ui-icon-rose" />
+                <span>{modalDay === 24 ? 'Nochebuena · Para Adi' : `Para Adi · Sobre ${modalDay ?? ''} de 24`}</span>
+              </span>
 
-            <h1 id="advent-modal-title" className="advent-letter-title">
-              {modalDay === 24 ? '24 de diciembre · Nochebuena' : `Día ${modalDay ?? ''} de diciembre`}
-            </h1>
+              <h1 id="advent-modal-title" className="advent-letter-title">
+                {modalDay === 24 ? '24 de diciembre · Nochebuena' : `Día ${modalDay ?? ''} de diciembre`}
+              </h1>
 
-            <div className="advent-letter-divider" aria-hidden="true">
-              <span />
-              <Icon name="sparkle" className="ui-icon-gold" />
-              <span />
-            </div>
-          </header>
-
-          {active?.image && (
-            <figure className="advent-polaroid">
-              <div className="advent-polaroid-frame">
-                <img src={active.image} alt={`Recuerdo del día ${modalDay} de diciembre`} />
+              <div className="advent-letter-divider" aria-hidden="true">
+                <span />
+                <DoorMotif kind="holly" />
+                <span />
               </div>
-              <figcaption className="advent-polaroid-caption">
-                <span>Nuestro día {modalDay}</span>
-                <Icon name="heart" className="ui-icon-rose" />
-              </figcaption>
-            </figure>
-          )}
+            </header>
 
-          <div className="advent-letter-body">
-            <p className={`advent-letter-message ${!active?.message ? 'is-empty-msg' : ''}`}>
-              {active?.message || 'Todavía estoy escribiendo tu sorpresa de hoy, mi amor… vuelve en un ratito ✨'}
-            </p>
+            {active?.image && (
+              <figure className="advent-polaroid">
+                <div className="advent-polaroid-frame">
+                  <img src={active.image} alt={`Recuerdo del día ${modalDay} de diciembre`} />
+                </div>
+                <figcaption className="advent-polaroid-caption">
+                  <span>Nuestro día {modalDay}</span>
+                  <Icon name="heart" className="ui-icon-rose" />
+                </figcaption>
+              </figure>
+            )}
+
+            <div className="advent-letter-body">
+              <p className={`advent-letter-message ${!active?.message ? 'is-empty-msg' : ''}`}>
+                {active?.message || 'Todavía estoy escribiendo tu sorpresa de hoy, mi amor… vuelve en un ratito ✨'}
+              </p>
+            </div>
+
+            {spotifyEmbed && (
+              <div className="advent-spotify-box">
+                <div className="advent-spotify-label">
+                  <Icon name="sparkle" className="ui-icon-gold" />
+                  <span>La canción que pensé para ti hoy</span>
+                </div>
+                <iframe
+                  className="advent-spotify-iframe"
+                  src={spotifyEmbed}
+                  title={`Canción del día ${modalDay}`}
+                  allow="encrypted-media"
+                  loading="lazy"
+                  height={80}
+                />
+              </div>
+            )}
+
+            <footer className="advent-letter-signature">
+              <div className="advent-sign-left">
+                <span className="advent-sign-intro">Con todo mi amor,</span>
+                <span className="advent-sign-name">Emi</span>
+              </div>
+              <span className="advent-wax-seal-mini" aria-hidden="true">
+                A&amp;E
+              </span>
+            </footer>
+
+            {(prevUnlockedDay !== null || nextUnlockedDay !== null) && (
+              <nav className="advent-modal-nav" aria-label="Navegar entre días abiertos">
+                {prevUnlockedDay !== null ? (
+                  <button type="button" className="advent-nav-btn" onClick={() => handleStepDay(-1)}>
+                    <span aria-hidden="true">←</span>
+                    <span>Día {prevUnlockedDay}</span>
+                  </button>
+                ) : (
+                  <span className="advent-nav-spacer" />
+                )}
+
+                {nextUnlockedDay !== null ? (
+                  <button type="button" className="advent-nav-btn" onClick={() => handleStepDay(1)}>
+                    <span>Día {nextUnlockedDay}</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                ) : (
+                  <span className="advent-nav-spacer" />
+                )}
+              </nav>
+            )}
           </div>
-
-          {spotifyEmbed && (
-            <div className="advent-spotify-box">
-              <div className="advent-spotify-label">
-                <Icon name="sparkle" className="ui-icon-gold" />
-                <span>La canción que pensé para ti hoy</span>
-              </div>
-              <iframe
-                className="advent-spotify-iframe"
-                src={spotifyEmbed}
-                title={`Canción del día ${modalDay}`}
-                allow="encrypted-media"
-                loading="lazy"
-                height={80}
-              />
-            </div>
-          )}
-
-          <footer className="advent-letter-signature">
-            <div className="advent-sign-left">
-              <span className="advent-sign-intro">Con todo mi amor,</span>
-              <span className="advent-sign-name">Emi</span>
-            </div>
-            <span className="advent-wax-seal-mini" aria-hidden="true">
-              A&amp;E
-            </span>
-          </footer>
-
-          {(prevUnlockedDay !== null || nextUnlockedDay !== null) && (
-            <nav className="advent-modal-nav" aria-label="Navegar entre días abiertos">
-              {prevUnlockedDay !== null ? (
-                <button type="button" className="advent-nav-btn" onClick={() => handleStepDay(-1)}>
-                  <span aria-hidden="true">←</span>
-                  <span>Día {prevUnlockedDay}</span>
-                </button>
-              ) : (
-                <span className="advent-nav-spacer" />
-              )}
-
-              {nextUnlockedDay !== null ? (
-                <button type="button" className="advent-nav-btn" onClick={() => handleStepDay(1)}>
-                  <span>Día {nextUnlockedDay}</span>
-                  <span aria-hidden="true">→</span>
-                </button>
-              ) : (
-                <span className="advent-nav-spacer" />
-              )}
-            </nav>
-          )}
         </div>
       </dialog>
     </>
