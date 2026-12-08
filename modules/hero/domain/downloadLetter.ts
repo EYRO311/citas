@@ -16,6 +16,18 @@ const COLORS = {
   accent: '#1e3a8a',
 };
 
+const MESARIO_COLORS = {
+  paper: '#fffaf6',
+  border: '#f43f5e',
+  ink: '#2d1f2d',
+  soft: '#be185d',
+  accent: '#e11d48',
+};
+
+function paletteFor(letter: LetterContent) {
+  return letter.mode === 'mesario' ? MESARIO_COLORS : COLORS;
+}
+
 const FONTS = {
   greeting: 'italic 600 54px "Playfair Display", Georgia, serif',
   body: '400 31px "Cormorant Garamond", Georgia, serif',
@@ -56,6 +68,7 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, font: string, maxWidt
 
 function layout(ctx: CanvasRenderingContext2D, letter: LetterContent): { lines: Line[]; height: number } {
   const isPoem = letter.mode === 'poem';
+  const palette = paletteFor(letter);
   const lines: Line[] = [];
   let y = MARGIN;
 
@@ -66,7 +79,7 @@ function layout(ctx: CanvasRenderingContext2D, letter: LetterContent): { lines: 
     }
   };
 
-  add(letter.greeting, FONTS.greeting, COLORS.accent, isPoem ? 'center' : 'left', 64);
+  add(letter.greeting, FONTS.greeting, palette.accent, isPoem ? 'center' : 'left', 64);
   y += 46;
 
   const blocks = letter.body.split(/\n\s*\n/).filter((b) => b.trim().length > 0);
@@ -76,24 +89,24 @@ function layout(ctx: CanvasRenderingContext2D, letter: LetterContent): { lines: 
       block
         .split('\n')
         .filter((v) => v.trim())
-        .forEach((verse) => add(verse.trim(), FONTS.verse, COLORS.ink, 'center', 46));
+        .forEach((verse) => add(verse.trim(), FONTS.verse, palette.ink, 'center', 46));
     } else {
-      add(block.replace(/\n/g, ' '), FONTS.body, COLORS.ink, 'left', 47);
+      add(block.replace(/\n/g, ' '), FONTS.body, palette.ink, 'left', 47);
     }
   });
 
   if (letter.question) {
     y += 56;
-    add(letter.question, FONTS.question, COLORS.accent, 'center', 50);
+    add(letter.question, FONTS.question, palette.accent, 'center', 50);
   }
   if (letter.psText) {
     y += 52;
-    add(`${letter.psLabel} ${letter.psText}`.trim(), FONTS.ps, COLORS.soft, 'left', 40);
+    add(`${letter.psLabel} ${letter.psText}`.trim(), FONTS.ps, palette.soft, 'left', 40);
   }
 
   y += 70;
-  add(letter.signIntro, FONTS.signIntro, COLORS.soft, 'right', 40);
-  add(letter.signName, FONTS.signName, COLORS.accent, 'right', 84);
+  add(letter.signIntro, FONTS.signIntro, palette.soft, 'right', 40);
+  add(letter.signName, FONTS.signName, palette.accent, 'right', 84);
 
   return { lines, height: y + MARGIN };
 }
@@ -118,10 +131,11 @@ export async function downloadLetterImage(letter: LetterContent): Promise<void> 
   if (!ctx) return;
   ctx.scale(scale, scale);
 
-  ctx.fillStyle = COLORS.paper;
+  const palette = paletteFor(letter);
+  ctx.fillStyle = palette.paper;
   ctx.fillRect(0, 0, WIDTH, height);
-  ctx.strokeStyle = COLORS.border;
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = palette.border;
+  ctx.lineWidth = letter.mode === 'mesario' ? 4 : 2;
   ctx.strokeRect(40, 40, WIDTH - 80, height - 80);
 
   ctx.textBaseline = 'alphabetic';
@@ -142,6 +156,8 @@ export async function downloadLetterImage(letter: LetterContent): Promise<void> 
 // usa fuentes del sistema y con conexión las mismas de Google Fonts que el sitio.
 export function downloadLetterHtml(letter: LetterContent): void {
   const isPoem = letter.mode === 'poem';
+  const isMesario = letter.mode === 'mesario';
+  const palette = paletteFor(letter);
   const blocks = letter.body.split(/\n\s*\n/).filter((b) => b.trim().length > 0);
   const body = blocks
     .map((block) =>
@@ -154,7 +170,13 @@ export function downloadLetterHtml(letter: LetterContent): void {
         : `<p>${escapeHtml(block.replace(/\n/g, ' '))}</p>`
     )
     .join('\n      ');
-  const title = isPoem ? 'Un poema para Adi' : letter.mode === 'medal' ? 'Un reconocimiento de orgullo para Adi' : 'Una carta para Adi';
+  const title = isPoem
+    ? 'Un poema para Adi'
+    : letter.mode === 'medal'
+    ? 'Un reconocimiento de orgullo para Adi'
+    : isMesario
+    ? 'Felices 2 meses juntos, Adi'
+    : 'Una carta para Adi';
 
   const html = `<!doctype html>
 <html lang="es">
@@ -167,20 +189,20 @@ export function downloadLetterHtml(letter: LetterContent): void {
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400;1,500&family=Playfair+Display:ital,wght@1,600&family=Alex+Brush&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 32px 16px; background: #efe6d2; color: ${COLORS.ink};
+    body { margin: 0; padding: 32px 16px; background: ${isMesario ? 'linear-gradient(135deg, #ffe4ef 0%, #fef3c7 50%, #e0f2fe 100%)' : '#efe6d2'}; color: ${palette.ink};
       font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.25rem; line-height: 1.6; }
-    main { max-width: 680px; margin: 0 auto; padding: clamp(28px, 7vw, 64px); background: ${COLORS.paper};
-      border: 1px solid ${COLORS.border}; }
+    main { max-width: 680px; margin: 0 auto; padding: clamp(28px, 7vw, 64px); background: ${palette.paper};
+      border: ${isMesario ? '3px' : '1px'} solid ${palette.border}; border-radius: ${isMesario ? '16px' : '0'}; }
     h1 { margin: 0 0 1.4em; font: italic 600 clamp(1.8rem, 5vw, 2.4rem)/1.2 "Playfair Display", Georgia, serif;
-      color: ${COLORS.accent}; ${isPoem ? 'text-align: center;' : ''} }
+      color: ${palette.accent}; ${isPoem ? 'text-align: center;' : ''} }
     p { margin: 0 0 1.1em; }
     .stanza { text-align: center; font-style: italic; }
     .question { margin: 2em 0; text-align: center; font: italic 600 1.5rem/1.3 "Playfair Display", Georgia, serif;
-      color: ${COLORS.accent}; }
-    .ps { font-style: italic; font-size: 1.05rem; color: ${COLORS.soft}; }
+      color: ${isMesario ? '#1d4ed8' : palette.accent}; }
+    .ps { font-style: italic; font-size: 1.05rem; color: ${palette.soft}; }
     .ps strong { font-style: normal; }
-    .sign { margin-top: 2.5em; text-align: right; color: ${COLORS.soft}; font-style: italic; }
-    .sign span { display: block; font: 400 3rem/1.1 "Alex Brush", cursive; font-style: normal; color: ${COLORS.accent}; }
+    .sign { margin-top: 2.5em; text-align: right; color: ${palette.soft}; font-style: italic; }
+    .sign span { display: block; font: 400 3rem/1.1 "Alex Brush", cursive; font-style: normal; color: ${palette.accent}; }
   </style>
 </head>
 <body>
@@ -206,6 +228,7 @@ function escapeHtml(text: string): string {
 function fileBaseName(letter: LetterContent): string {
   if (letter.mode === 'poem') return 'poema-para-adi';
   if (letter.mode === 'medal') return 'reconocimiento-para-adi';
+  if (letter.mode === 'mesario') return 'carta-2-meses-adi';
   return 'carta-para-adi';
 }
 

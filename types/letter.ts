@@ -1,4 +1,4 @@
-export type LetterMode = 'letter' | 'poem' | 'medal';
+export type LetterMode = 'letter' | 'poem' | 'medal' | 'mesario';
 
 export interface LetterHistoryItem {
   /** Nombre del archivo en Supabase Storage; sirve como id de la versión. */

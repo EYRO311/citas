@@ -7,7 +7,7 @@ import type { IdeaItem } from '@/types/ideas';
 import type { Memory } from '@/types/memories';
 import { Icon } from '@/shared/icons/Icon';
 import { formatDate, generateGoogleCalendarLink } from '@/modules/events/components/EventCard';
-import { Balloon, BalloonBunch, BALLOON_COLORS, HeartMark, Sunflower, Tape } from './BookDecor';
+import { Balloon, BalloonBunch, BALLOON_COLORS, HeartMark, PinkFlower, Sunflower, Tape } from './BookDecor';
 import { calculateNextDate } from '@/modules/events/components/CountdownTimer';
 import { isImageUrl, isSafeUrl, linkLabel } from '@/modules/ideas/domain/links';
 import { downloadLetterHtml, downloadLetterImage } from '@/modules/hero/domain/downloadLetter';
@@ -152,17 +152,20 @@ export function Endpaper() {
 export function LetterPage({ letter }: { letter: LetterContent }) {
   const isPoem = letter.mode === 'poem';
   const isMedal = letter.mode === 'medal';
+  const isMesario = letter.mode === 'mesario';
   const blocks = splitParagraphs(letter.body);
 
   return (
-    <div className="bp bp-letter">
+    <div className={`bp bp-letter ${isMesario ? 'theme-mesario' : ''}`}>
       <Tape className="tape-tl" />
-      <span className="bp-tag">{isPoem ? 'Versos del corazón' : isMedal ? 'Reconocimiento de orgullo' : 'Una carta para ti'}</span>
+      <span className="bp-tag">
+        {isPoem ? 'Versos del corazón' : isMedal ? 'Reconocimiento de orgullo' : isMesario ? 'Dos meses juntos' : 'Una carta para ti'}
+      </span>
       <h2 className={`lt-greeting ${isPoem ? 'is-poem' : ''}`}>{letter.greeting}</h2>
       {!isMedal && (
         <div className="lt-ornament" aria-hidden="true">
           <span />
-          <Sunflower />
+          {isMesario ? <PinkFlower /> : <Sunflower />}
           <span />
         </div>
       )}

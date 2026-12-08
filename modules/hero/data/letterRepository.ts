@@ -57,6 +57,24 @@ Cada práctica, cada madrugada y cada intento valieron la pena. Verte brillar ah
   signName: 'Emi',
 };
 
+export const DEFAULT_MESARIO: LetterContent = {
+  mode: 'mesario',
+  peekSalutation: 'Para mi Adi · Felices 2 meses juntos',
+  greeting: 'Dos meses de tu luz y de nosotros, Adi',
+  body: `Hoy cumplimos dos meses juntos, mi amor, y quise vestir esta carta con colores vivos porque exactamente así se siente estar contigo: lleno de vida, de alegría y de brillo. Te amo muchísimo, Adi, y cada día que pasa me confirmo más la suerte tan grande que tengo de coincidir contigo.
+
+Si hay algo que me enamora una y otra vez es la energía tan hermosa que transmites. Tienes una forma única de iluminar cualquier lugar al que llegas; tu risa contagia paz y felicidad al mismo tiempo, y con solo estar cerca haces que hasta el día más pesado se sienta ligero y bonito. Me fascina esa vibra tan tuya, tan cálida, auténtica y llena de magia.
+
+En estos dos meses ya aprendí tu risa, tus mañas, la emoción con la que me cuentas tu día y lo increíble que se siente tenerte cerquita. Nada de lo que vivimos lo tomo como algo normal; para mí cada instante a tu lado sigue siendo una de las cosas más bonitas que me han pasado.
+
+Gracias por elegirme cada día, por tenerme paciencia y por llenar mi vida con esa luz tan especial que llevas dentro. Apenas van dos meses y ya muero de ganas por todo lo que nos falta vivir juntos.`,
+  question: '¡Felices 2 meses, mi amor! Te amo con todo mi corazón y amo la energía tan bonita que traes a mi vida.',
+  psLabel: 'P.D.',
+  psText: 'Cada color vivo y cada flor de esta carta intenta parecerse un poquito a la alegría y la energía que me regalas todos los días. 🌸✨',
+  signIntro: 'Te amo muchísimo, siempre tuyo,',
+  signName: 'Emi',
+};
+
 export function getLocalLetter(): LetterContent {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);

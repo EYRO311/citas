@@ -50,6 +50,29 @@ export function Sunflower({ className = '' }: { className?: string }) {
   );
 }
 
+export function PinkFlower({ className = '' }: { className?: string }) {
+  const petals = [
+    { deg: 0, fill: '#ff4d8d' },
+    { deg: 72, fill: '#ff6b6b' },
+    { deg: 144, fill: '#f43f5e' },
+    { deg: 216, fill: '#ec4899' },
+    { deg: 288, fill: '#fb7185' },
+  ];
+  return (
+    <svg className={`bk-pink-flower ${className}`} viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+      <g transform="translate(30 30)">
+        <ellipse rx="5.5" ry="12" cx="-16" cy="9" transform="rotate(-40 -16 9)" fill="#10b981" />
+        <ellipse rx="5.5" ry="12" cx="16" cy="9" transform="rotate(40 16 9)" fill="#10b981" />
+        {petals.map(({ deg, fill }) => (
+          <ellipse key={deg} rx="9" ry="15" cy="-16" fill={fill} stroke="#be185d" strokeWidth=".7" transform={`rotate(${deg})`} />
+        ))}
+        <circle r="7.5" fill="#fbbf24" stroke="#ea580c" strokeWidth="1" />
+        <circle r="7.5" fill="none" stroke="#b45309" strokeWidth="1" strokeDasharray="1.2 2" />
+      </g>
+    </svg>
+  );
+}
+
 export function Tape({ className = '' }: { className?: string }) {
   return <span className={`bk-tape ${className}`} aria-hidden="true" />;
 }

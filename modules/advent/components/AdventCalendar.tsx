@@ -122,6 +122,162 @@ function DoorChristmasDecor({ day, isGreenCard }: { day: number; isGreenCard: bo
   );
 }
 
+/** Parejita de muñecos de jengibre que aparece en las tarjetas de los días que ya fueron abiertos y vistos */
+function DoorGingerbreadDecor({ day }: { day: number }) {
+  const uid = `gb-${day}`;
+  return (
+    <div className="advent-door-gingerbread" aria-hidden="true">
+      <svg className="advent-door-ginger-svg" viewBox="0 0 88 76">
+        <defs>
+          <radialGradient id={`${uid}-dough`} cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stopColor="#d98a4e" />
+            <stop offset="65%" stopColor="#b4632c" />
+            <stop offset="100%" stopColor="#854218" />
+          </radialGradient>
+        </defs>
+
+        {/* Corazoncito flotando entre ambos muñecos */}
+        <path
+          className="advent-ginger-heart"
+          d="M44 21.5l-1.1-1C39.2 17.2 37 15.2 37 12.7c0-2 1.6-3.5 3.6-3.5 1.1 0 2.2.5 2.9 1.4.7-.9 1.8-1.4 2.9-1.4 2 0 3.6 1.5 3.6 3.5 0 2.5-2.2 4.5-5.9 7.8l-1.1 1z"
+          fill="#fb7185"
+        />
+
+        {/* Muñeco de jengibre 1 (izquierda, con moñito rojo) */}
+        <g className="advent-ginger-figure ginger-left" transform="translate(4, 14) rotate(-6 20 30)">
+          {/* Cabeza y cuerpo */}
+          <circle cx="20" cy="14" r="10.5" fill={`url(#${uid}-dough)`} stroke="#713310" strokeWidth="1" />
+          <path
+            d="M11 26 C6 26, 3 30, 5 34 C7 37, 11 35, 13 34 L12 52 C11 56, 15 58, 18 56 L20 48 L22 56 C25 58, 29 56, 28 52 L27 34 C29 35, 33 37, 35 34 C37 30, 34 26, 29 26 Z"
+            fill={`url(#${uid}-dough)`}
+            stroke="#713310"
+            strokeWidth="1"
+            strokeLinejoin="round"
+          />
+          {/* Glaseado blanco en brazos y pies */}
+          <path d="M6.5 29.5 Q8 32, 6.5 34" fill="none" stroke="#fffbeb" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M33.5 29.5 Q32 32, 33.5 34" fill="none" stroke="#fffbeb" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M12.5 52 Q15 50.5, 17.5 52" fill="none" stroke="#fffbeb" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M22.5 52 Q25 50.5, 27.5 52" fill="none" stroke="#fffbeb" strokeWidth="1.6" strokeLinecap="round" />
+          {/* Carita feliz */}
+          <circle cx="16.2" cy="12.5" r="1.5" fill="#2c1608" />
+          <circle cx="23.8" cy="12.5" r="1.5" fill="#2c1608" />
+          <circle cx="15.8" cy="12" r="0.5" fill="#ffffff" />
+          <circle cx="23.4" cy="12" r="0.5" fill="#ffffff" />
+          <ellipse cx="13.5" cy="15.2" rx="2" ry="1.2" fill="#f472b6" opacity="0.65" />
+          <ellipse cx="26.5" cy="15.2" rx="2" ry="1.2" fill="#f472b6" opacity="0.65" />
+          <path d="M16.5 17.2 Q20 20.5, 23.5 17.2" fill="none" stroke="#fffbeb" strokeWidth="1.6" strokeLinecap="round" />
+          {/* Moño rojo navideño */}
+          <polygon points="15.5,24 20,26.2 15.5,28.5" fill="#e11d48" />
+          <polygon points="24.5,24 20,26.2 24.5,28.5" fill="#e11d48" />
+          <circle cx="20" cy="26.2" r="1.7" fill="#fb7185" />
+          {/* Botones de caramelo */}
+          <circle cx="20" cy="34" r="2" fill="#22c55e" stroke="#fffbeb" strokeWidth="0.7" />
+          <circle cx="20" cy="40.5" r="2" fill="#ef4444" stroke="#fffbeb" strokeWidth="0.7" />
+        </g>
+
+        {/* Muñeca de jengibre 2 (derecha, con lazo rosado y faldita de glaseado) */}
+        <g className="advent-ginger-figure ginger-right" transform="translate(42, 16) rotate(5 20 30)">
+          <circle cx="20" cy="14" r="10.2" fill={`url(#${uid}-dough)`} stroke="#713310" strokeWidth="1" />
+          <path
+            d="M11 26 C6 26, 3 30, 5 34 C7 37, 11 35, 13 34 L10.5 46 L13.5 46 L13 54 C13 57, 17 58, 19 55 L20 48 L21 55 C23 58, 27 57, 27 54 L26.5 46 L29.5 46 L27 34 C29 35, 33 37, 35 34 C37 30, 34 26, 29 26 Z"
+            fill={`url(#${uid}-dough)`}
+            stroke="#713310"
+            strokeWidth="1"
+            strokeLinejoin="round"
+          />
+          {/* Moñito en la cabeza */}
+          <ellipse cx="16.5" cy="4.8" rx="3.4" ry="2.2" transform="rotate(-18 16.5 4.8)" fill="#f43f5e" />
+          <ellipse cx="23.5" cy="4.8" rx="3.4" ry="2.2" transform="rotate(18 23.5 4.8)" fill="#f43f5e" />
+          <circle cx="20" cy="5.2" r="1.8" fill="#fda4af" />
+          {/* Onda de glaseado en faldita y muñecas */}
+          <path d="M11.5 44.5 Q14.5 42, 17.5 44.5 T23.5 44.5 T28.5 44.5" fill="none" stroke="#fffbeb" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M6.5 29.5 Q8 32, 6.5 34" fill="none" stroke="#fffbeb" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M33.5 29.5 Q32 32, 33.5 34" fill="none" stroke="#fffbeb" strokeWidth="1.5" strokeLinecap="round" />
+          {/* Carita feliz */}
+          <circle cx="16.3" cy="12.8" r="1.5" fill="#2c1608" />
+          <circle cx="23.7" cy="12.8" r="1.5" fill="#2c1608" />
+          <circle cx="15.9" cy="12.3" r="0.5" fill="#ffffff" />
+          <circle cx="23.3" cy="12.3" r="0.5" fill="#ffffff" />
+          <ellipse cx="13.6" cy="15.4" rx="2" ry="1.2" fill="#f472b6" opacity="0.7" />
+          <ellipse cx="26.4" cy="15.4" rx="2" ry="1.2" fill="#f472b6" opacity="0.7" />
+          <path d="M16.8 17.2 Q20 20.3, 23.2 17.2" fill="none" stroke="#fffbeb" strokeWidth="1.5" strokeLinecap="round" />
+          {/* Corazoncito de caramelo en el pecho */}
+          <path
+            d="M20 37.5l-.8-.7C16.8 34.7 15.5 33.5 15.5 32c0-1.2.9-2.1 2.1-2.1.7 0 1.4.3 1.8.9.4-.6 1.1-.9 1.8-.9 1.2 0 2.1.9 2.1 2.1 0 1.5-1.3 2.7-3.7 4.8l-.6.7z"
+            fill="#fb7185"
+          />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+/** Parejita de muñecos de jengibre dentro de la carta cuando Adi vuelve a abrir un día ya visto */
+function LetterGingerbreadBanner() {
+  return (
+    <div className="advent-letter-ginger-banner" aria-label="Recuerdo ya visto">
+      <svg className="advent-letter-ginger-duo" viewBox="0 0 132 58" aria-hidden="true">
+        <defs>
+          <radialGradient id="modalGingerDough" cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stopColor="#de9054" />
+            <stop offset="68%" stopColor="#b5622a" />
+            <stop offset="100%" stopColor="#824016" />
+          </radialGradient>
+        </defs>
+
+        {/* Muñeco izquierdo */}
+        <g transform="translate(8, 4) rotate(-5 20 26)">
+          <circle cx="20" cy="13" r="9.2" fill="url(#modalGingerDough)" stroke="#713310" strokeWidth="0.9" />
+          <path
+            d="M12 24 C7 24, 5 28, 7 31.5 C8.5 34, 12 32.5, 13.5 31.5 L12.5 47 C12 50.5, 15.5 52, 18 50 L20 43.5 L22 50 C24.5 52, 28 50.5, 27.5 47 L26.5 31.5 C28 32.5, 31.5 34, 33 31.5 C35 28, 33 24, 28 24 Z"
+            fill="url(#modalGingerDough)"
+            stroke="#713310"
+            strokeWidth="0.9"
+          />
+          <circle cx="16.5" cy="11.8" r="1.35" fill="#2c1608" />
+          <circle cx="23.5" cy="11.8" r="1.35" fill="#2c1608" />
+          <path d="M16.8 16 Q20 18.8, 23.2 16" fill="none" stroke="#fffbeb" strokeWidth="1.4" strokeLinecap="round" />
+          <ellipse cx="14" cy="14.2" rx="1.8" ry="1" fill="#f472b6" opacity="0.65" />
+          <ellipse cx="26" cy="14.2" rx="1.8" ry="1" fill="#f472b6" opacity="0.65" />
+          <polygon points="16,22.5 20,24.4 16,26.3" fill="#16a34a" />
+          <polygon points="24,22.5 20,24.4 24,26.3" fill="#16a34a" />
+          <circle cx="20" cy="31" r="1.8" fill="#ef4444" stroke="#fffbeb" strokeWidth="0.6" />
+          <circle cx="20" cy="37" r="1.8" fill="#fde68a" stroke="#fffbeb" strokeWidth="0.6" />
+        </g>
+
+        {/* Corazón brillante en medio */}
+        <path
+          className="advent-ginger-heart"
+          d="M66 31.5l-1.5-1.4C59.3 25.4 56 22.4 56 18.7c0-2.9 2.3-5.2 5.2-5.2 1.7 0 3.3.8 4.3 2 1-1.2 2.6-2 4.3-2 2.9 0 5.2 2.3 5.2 5.2 0 3.7-3.3 6.7-8.5 11.4l-1.5 1.4z"
+          fill="#e11d48"
+        />
+
+        {/* Muñeca derecha */}
+        <g transform="translate(84, 4) rotate(5 20 26)">
+          <circle cx="20" cy="13" r="9.2" fill="url(#modalGingerDough)" stroke="#713310" strokeWidth="0.9" />
+          <path
+            d="M12 24 C7 24, 5 28, 7 31.5 C8.5 34, 12 32.5, 13.5 31.5 L11 41.5 L13.5 41.5 L13 48.5 C13 51, 16.5 52, 18.5 49.5 L20 43.5 L21.5 49.5 C23.5 52, 27 51, 27 48.5 L26.5 41.5 L29 41.5 L26.5 31.5 C28 32.5, 31.5 34, 33 31.5 C35 28, 33 24, 28 24 Z"
+            fill="url(#modalGingerDough)"
+            stroke="#713310"
+            strokeWidth="0.9"
+          />
+          <ellipse cx="16.8" cy="4.4" rx="3" ry="1.9" transform="rotate(-16 16.8 4.4)" fill="#e11d48" />
+          <ellipse cx="23.2" cy="4.4" rx="3" ry="1.9" transform="rotate(16 23.2 4.4)" fill="#e11d48" />
+          <circle cx="20" cy="4.8" r="1.6" fill="#fda4af" />
+          <circle cx="16.5" cy="11.8" r="1.35" fill="#2c1608" />
+          <circle cx="23.5" cy="11.8" r="1.35" fill="#2c1608" />
+          <path d="M16.8 16 Q20 18.8, 23.2 16" fill="none" stroke="#fffbeb" strokeWidth="1.4" strokeLinecap="round" />
+          <ellipse cx="14" cy="14.2" rx="1.8" ry="1" fill="#f472b6" opacity="0.7" />
+          <ellipse cx="26" cy="14.2" rx="1.8" ry="1" fill="#f472b6" opacity="0.7" />
+          <path d="M12 40 Q15 38, 18 40 T24 40 T28 40" fill="none" stroke="#fffbeb" strokeWidth="1.4" strokeLinecap="round" />
+        </g>
+      </svg>
+      <span className="advent-letter-ginger-caption">Recuerdo ya descubierto · A &amp; E</span>
+    </div>
+  );
+}
+
 /** Ilustración navideña de la carta abierta: árbol en el costado izquierdo + esferas colgantes arriba a la derecha + muérdago */
 function LetterChristmasScene() {
   return (
@@ -315,6 +471,7 @@ export default function AdventCalendar() {
   const [openDay, setOpenDay] = useState<number | null>(null);
   const [displayDay, setDisplayDay] = useState<number | null>(null);
   const [openedDays, setOpenedDays] = useState<number[]>([]);
+  const [revisitModal, setRevisitModal] = useState(false);
   const [now, setNow] = useState<Date | null>(null);
   const [shakingDay, setShakingDay] = useState<number | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -480,6 +637,7 @@ export default function AdventCalendar() {
     const burstY = e.clientY || rect.top + rect.height / 2;
     triggerAdventBurst(burstX, burstY, day === 24 ? 46 : 28);
 
+    setRevisitModal(openedSet.has(day));
     markDayOpened(day);
     setDisplayDay(day);
     setOpenDay(day);
@@ -488,6 +646,7 @@ export default function AdventCalendar() {
   function handleOpenToday() {
     if (!now || !today || !isDayUnlocked(today, now)) return;
     triggerAdventBurst(window.innerWidth / 2, window.innerHeight * 0.35, 34);
+    setRevisitModal(openedSet.has(today));
     markDayOpened(today);
     setDisplayDay(today);
     setOpenDay(today);
@@ -497,6 +656,7 @@ export default function AdventCalendar() {
     if (!now || openDay === null) return;
     const candidate = openDay + delta;
     if (candidate >= 1 && candidate <= 24 && isDayUnlocked(candidate, now)) {
+      setRevisitModal(openedSet.has(candidate));
       markDayOpened(candidate);
       setDisplayDay(candidate);
       setOpenDay(candidate);
@@ -591,6 +751,8 @@ export default function AdventCalendar() {
               )}
 
               <DoorChristmasDecor day={day} isGreenCard={!isEve && (variant === 'variant-pine' || variant === 'variant-holly')} />
+
+              {isOpened && <DoorGingerbreadDecor day={day} />}
 
               {unlocked && !isOpened && <span className="advent-door-ribbon" aria-hidden="true" />}
 
@@ -727,6 +889,8 @@ export default function AdventCalendar() {
                 />
               </div>
             )}
+
+            {revisitModal && <LetterGingerbreadBanner />}
 
             <footer className="advent-letter-signature">
               <div className="advent-sign-left">

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import type { LetterContent, LetterHistoryItem, LetterMode } from '@/types/letter';
-import { DEFAULT_LETTER, DEFAULT_MEDAL, DEFAULT_POEM } from '@/modules/hero/data/letterRepository';
+import { DEFAULT_LETTER, DEFAULT_MEDAL, DEFAULT_MESARIO, DEFAULT_POEM } from '@/modules/hero/data/letterRepository';
 import { loadLetter, persistLetter, resetLetterEverywhere } from '@/modules/hero/data/letterService';
 import { fetchLetterHistory } from '@/modules/hero/data/letterApiClient';
 import { Icon } from '@/shared/icons/Icon';
@@ -11,6 +11,7 @@ const HISTORY_MODE_ICON: Record<NonNullable<LetterContent['mode']>, string> = {
   letter: '💌',
   poem: '📜',
   medal: '🏅',
+  mesario: '🌸',
 };
 
 function formatHistoryDate(iso: string): string {
@@ -73,6 +74,11 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
     onShowToast('Mensaje de orgullo por AllStar Cup cargado 🏅');
   }
 
+  function handleLoadMesarioPreset() {
+    setForm(DEFAULT_MESARIO);
+    onShowToast('Carta de mesversario para Adi cargada 🌸');
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (saving) return;
@@ -84,6 +90,8 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
           ? '¡Poema guardado exitosamente en Supabase! 📜✨'
           : form.mode === 'medal'
           ? '¡Reconocimiento guardado exitosamente en Supabase! 🏅✨'
+          : form.mode === 'mesario'
+          ? '¡Carta de mesversario guardada exitosamente en Supabase! 🌸✨'
           : '¡Carta guardada exitosamente en Supabase! 💌✨'
       );
     } catch {
@@ -101,8 +109,9 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
 
   const isPoem = form.mode === 'poem';
   const isMedal = form.mode === 'medal';
-  const headerIcon = isPoem ? 'sparkle' : isMedal ? 'medal' : 'envelope';
-  const headerIconColor = isPoem ? 'ui-icon-amber' : isMedal ? 'ui-icon-gold' : 'ui-icon-blue';
+  const isMesario = form.mode === 'mesario';
+  const headerIcon = isPoem ? 'sparkle' : isMedal ? 'medal' : isMesario ? 'flower' : 'envelope';
+  const headerIconColor = isPoem ? 'ui-icon-amber' : isMedal ? 'ui-icon-gold' : isMesario ? 'ui-icon-rose' : 'ui-icon-blue';
   const previewStanzas = form.body.split(/\n\s*\n/).filter((p) => p.trim().length > 0);
 
   return (
@@ -114,13 +123,21 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
           </div>
           <div>
             <h2 className="admin-section-title">
-              {isPoem ? 'Editar el Poema para Adi 📜' : isMedal ? 'Editar el Reconocimiento para Adi 🏅' : 'Editar la Carta para Adi 💌'}
+              {isPoem
+                ? 'Editar el Poema para Adi 📜'
+                : isMedal
+                ? 'Editar el Reconocimiento para Adi 🏅'
+                : isMesario
+                ? 'Editar la Carta de Mesversario para Adi 🌸'
+                : 'Editar la Carta para Adi 💌'}
             </h2>
             <p className="admin-section-subtitle">
               {isPoem
                 ? 'Ajusta los versos y estrofas líricas que Adi leerá al abrir el sobre'
                 : isMedal
                 ? 'Ajusta el mensaje de orgullo y la medalla animada que Adi verá al abrir el sobre'
+                : isMesario
+                ? 'Cambia el texto de la carta de 2 meses, con flores vibrantes y colores vivos (fucsia, coral, azul y oro)'
                 : 'Cambia el texto epistolar que Adi leerá al abrir el sobre'}
             </p>
           </div>
@@ -179,7 +196,7 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
               <div className="letter-mode-tabs" role="tablist" aria-label="Seleccionar formato de la carta">
                 <button
                   type="button"
-                  className={`letter-mode-tab ${!isPoem && !isMedal ? 'active' : ''}`}
+                  className={`letter-mode-tab ${!isPoem && !isMedal && !isMesario ? 'active' : ''}`}
                   onClick={() => handleModeChange('letter')}
                 >
                   <Icon name="envelope" className="ui-icon-sm" />
@@ -201,6 +218,14 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
                   <Icon name="medal" className="ui-icon-sm" />
                   Reconocimiento AllStar Cup
                 </button>
+                <button
+                  type="button"
+                  className={`letter-mode-tab ${isMesario ? 'active-mesario' : ''}`}
+                  onClick={() => handleModeChange('mesario')}
+                >
+                  <Icon name="flower" className="ui-icon-sm" />
+                  Carta de Mesversario
+                </button>
               </div>
             </div>
 
@@ -213,6 +238,10 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
                 ) : isMedal ? (
                   <span>
                     🏅 <strong>Modo Reconocimiento:</strong> Aparece una medalla dorada animada (con el nombre del evento grabado) seguida de tu mensaje de orgullo.
+                  </span>
+                ) : isMesario ? (
+                  <span>
+                    🌸 <strong>Modo Mesversario (2 meses):</strong> Diseño con colores vivos (fucsia, coral, dorado y azul), marco de flores vibrantes y sello conmemorativo.
                   </span>
                 ) : (
                   <span>
@@ -228,6 +257,10 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
                 ) : isMedal ? (
                   <button type="button" className="btn-mode-preset medal-preset" onClick={handleLoadMedalPreset}>
                     <span>🏅 Cargar mensaje de ejemplo para AllStar Cup</span>
+                  </button>
+                ) : isMesario ? (
+                  <button type="button" className="btn-mode-preset mesario-preset" onClick={handleLoadMesarioPreset}>
+                    <span>🌸 Cargar carta de mesversario de ejemplo</span>
                   </button>
                 ) : (
                   <button type="button" className="btn-mode-preset" onClick={handleLoadLetterPreset}>
@@ -254,10 +287,10 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
             <div className="letter-preview-box">
               <div style={{ textAlign: 'center', marginBottom: 14 }}>
                 <span style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: '#94a3b8', fontWeight: 700 }}>
-                  — Vista Previa: {isPoem ? 'Poema de Amor' : isMedal ? 'Reconocimiento AllStar Cup' : 'Carta Romántica'} —
+                  — Vista Previa: {isPoem ? 'Poema de Amor' : isMedal ? 'Reconocimiento AllStar Cup' : isMesario ? 'Carta de Mesversario' : 'Carta Romántica'} —
                 </span>
                 <h3 style={{ fontFamily: 'var(--font-display)', color: '#1d4ed8', fontSize: '1.4rem', marginTop: 6, fontStyle: isPoem ? 'italic' : 'normal' }}>
-                  {form.greeting || (isPoem ? 'Título del Poema' : isMedal ? '¡Felicidades, campeona!' : 'Para mi hermosa Adi,')}
+                  {form.greeting || (isPoem ? 'Título del Poema' : isMedal ? '¡Felicidades, campeona!' : isMesario ? 'Dos meses siendo nosotros, Adi' : 'Para mi hermosa Adi,')}
                 </h3>
               </div>
 
@@ -348,6 +381,8 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
                   ? 'Ej: Un poema para mi niña hermosa, Adi'
                   : isMedal
                   ? 'Ej: Un reconocimiento de orgullo para mi campeona, Adi'
+                  : isMesario
+                  ? 'Ej: Para mi Adi · Felices 2 meses juntos'
                   : 'Ej: Para mi niña hermosa, Adi'
               }
               value={form.peekSalutation}
@@ -375,14 +410,20 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
 
           <div className="form-group">
             <label className="form-label" htmlFor="letter-greeting">
-              {isPoem ? 'Título del poema o dedicatoria inicial *' : isMedal ? 'Título de felicitación *' : 'Saludo principal *'}
+              {isPoem ? 'Título del poema o dedicatoria inicial *' : isMedal ? 'Título de felicitación *' : isMesario ? 'Saludo de mesversario *' : 'Saludo principal *'}
             </label>
             <input
               type="text"
               id="letter-greeting"
               className="form-input"
               placeholder={
-                isPoem ? 'Ej: Donde florece tu sonrisa' : isMedal ? 'Ej: ¡Felicidades, campeona! 🏅' : 'Ej: Para mi hermosa Adi,'
+                isPoem
+                  ? 'Ej: Donde florece tu sonrisa'
+                  : isMedal
+                  ? 'Ej: ¡Felicidades, campeona! 🏅'
+                  : isMesario
+                  ? 'Ej: Dos meses siendo nosotros, Adi'
+                  : 'Ej: Para mi hermosa Adi,'
               }
               required
               value={form.greeting}
@@ -392,7 +433,7 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
 
           <div className="form-group">
             <label className="form-label" htmlFor="letter-body">
-              {isPoem ? 'Versos y estrofas del poema *' : isMedal ? 'Mensaje de felicitación *' : 'Cuerpo de la carta *'}
+              {isPoem ? 'Versos y estrofas del poema *' : isMedal ? 'Mensaje de felicitación *' : isMesario ? 'Cuerpo de la carta de mesversario *' : 'Cuerpo de la carta *'}
             </label>
             <textarea
               id="letter-body"
@@ -404,6 +445,8 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
                   ? 'Escribe cada verso en un renglón.\nDeja un renglón en blanco para separar cada estrofa.'
                   : isMedal
                   ? 'Escribe tu mensaje de orgullo en párrafos.'
+                  : isMesario
+                  ? 'Escribe tu mensaje de mesversario en párrafos.'
                   : 'Escribe tu mensaje en párrafos.'
               }
               value={form.body}
@@ -418,7 +461,7 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
 
           <div className="form-group">
             <label className="form-label" htmlFor="letter-question">
-              {isPoem ? 'Verso de cierre, pensamiento final o pregunta *' : isMedal ? 'Frase final de orgullo *' : 'Pregunta final *'}
+              {isPoem ? 'Verso de cierre, pensamiento final o pregunta *' : isMedal ? 'Frase final de orgullo *' : isMesario ? 'Frase final de mesversario *' : 'Pregunta final *'}
             </label>
             <input
               type="text"
@@ -430,6 +473,8 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
                   ? 'Ej: ¿Me regalas tu tiempo y tu risa para escribir juntos nuestras próximas historias?'
                   : isMedal
                   ? 'Ej: Realmente estoy orgulloso de ti, amor. Sigue así, hermosa.'
+                  : isMesario
+                  ? 'Ej: Feliz mesversario, Adi. Gracias por estos dos meses tan bonitos a tu lado.'
                   : 'Ej: ¿Me concederías el honor más bonito de acompañarme a estas dos aventuras?'
               }
               value={form.question}
@@ -503,6 +548,8 @@ export default function LetterEditorForm({ onShowToast }: { onShowToast: (messag
                   ? 'Guardar Poema para Adi'
                   : isMedal
                   ? 'Guardar Reconocimiento para Adi'
+                  : isMesario
+                  ? 'Guardar Carta de Mesversario para Adi'
                   : 'Guardar Carta para Adi'}
               </span>
             </button>
